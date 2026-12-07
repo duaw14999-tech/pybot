@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PYBOT - Your AI Friend</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif}
+body{background:#000;color:white;min-height:100vh}
+header{text-align:center;padding:25px 15px 20px;background:#AED6F1;border-bottom:3px solid #fff}
+header img{width:135px;height:135px;border-radius:50%;background:white;padding:5px;object-fit:cover;border:3px solid #fff;box-shadow:0 0 25px #fff;display:block;margin:0 auto}
+header h1{font-size:44px;letter-spacing:5px;margin-top:10px;color:#0D47A1}
+header p{max-width:650px;margin:12px auto 0;font-size:16px;line-height:1.6;color:#0D47A1;font-weight:600}
+.top-btns{display:flex;justify-content:center;gap:10px;margin:18px 10px;flex-wrap:wrap}
+.top-btns button{padding:11px 22px;border:none;border-radius:25px;background:#AED6F1;color:#0D47A1;font-weight:bold;cursor:pointer;font-size:15px;box-shadow:0 0 12px #AED6F1}
+.top-btns button.active{background:#AED6F1;color:#0D47A1;box-shadow:0 0 15px #fff}
+.container{max-width:100%;margin:auto;padding:0 12px 20px;width:100%}
+.card{background:linear-gradient(135deg,#1a0033,#2a0a5e);padding:18px;border-radius:18px;margin-bottom:14px;border:2px solid #AED6F1;box-shadow:0 0 15px #AED6F1}
+#chat{height:450px;overflow-y:auto;background:#000;border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:10px;border:2px solid #AED6F1}
+.msg{max-width:88%;padding:11px 14px;border-radius:16px;line-height:1.6;font-size:15px;white-space:pre-wrap}
+.user{background:#2196F3;align-self:flex-end;color:#fff}
+.bot{background:#AED6F1;align-self:flex-start;color:#000}
+.bot-typing{background:#AED6F1;align-self:flex-start;font-style:italic;opacity:.8;color:#000}
+input,textarea,select{width:100%;padding:12px;border-radius:12px;border:none;outline:none;font-size:15px;color:#111;margin-bottom:10px;background:white}
+input[type=text]{flex:1;min-width:150px;border-radius:25px}
+button{padding:12px 18px;border:none;border-radius:25px;background:#AED6F1;color:#0D47A1;font-weight:bold;cursor:pointer;box-shadow:0 0 10px #AED6F1}
+.del{background:#ef4444 !important;padding:6px 10px;border-radius:10px;font-size:12px;color:#fff;box-shadow:none}
+.q-item{background:#1e293b;padding:12px;border-radius:12px;margin-bottom:10px}
+.q-item b{color:#AED6F1}
+.hidden{display:none}
+footer{text-align:center;padding:25px 15px;background:#000;border-top:2px solid #AED6F1;font-size:16px;line-height:1.6}
+footer span{color:#ff4d6d}
+.suggest{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;justify-content:space-between}
+.suggest button{background:#AED6F1;border:none;padding:10px 14px;font-size:13px;border-radius:20px;color:#0D47A1;box-shadow:0 0 8px #AED6F1;flex:1 1 auto;text-align:center;white-space:nowrap}
+.lock-box{text-align:center;padding:20px}
+.lock-box h2{margin-bottom:12px}
+</style>
+</head>
+<body>
+<header>
+<img src="pybot.png" alt="PyBot Robot" onerror="this.style.display='none'">
+<h1>PYBOT</h1>
+<p>Hello 👋 My pybot is here to help you but it just tells you that data which I told it. I hope my pybot fulfills your requirements.</p>
+</header>
+<div class="top-btns">
+<button id="btnUser" class="active" onclick="showPage('user')">💬 User Chat</button>
+<button id="btnAdmin" onclick="showPage('admin')">🔐 Admin - Train PyBot</button>
+</div>
+<div class="container">
+<div id="pageUser">
+  <div class="card">
+    <div id="chat"><div class="msg bot">Hello 👋 My name is pybot. I am always here to help you. Ask me anything....</div></div>
+    <div class="suggest">
+      <button onclick="quickAsk('What is your intro?')">What is your intro?</button>
+      <button onclick="quickAsk('Define AI')">Define AI</button>
+      <button onclick="quickAsk('What is Concordia college?')">Concordia College</button>
+      <button onclick="quickAsk('Who is Sir Musa?')">Sir Musa</button>
+      <button onclick="quickAsk('What is Python?')">What is Python?</button>
+      <button onclick="quickAsk('What is Science?')">What is Science?</button>
+      <button onclick="quickAsk('What is Biology?')">What is Biology?</button>
+      <button onclick="quickAsk('What is Computer?')">What is Computer?</button>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
+      <select id="voiceGender" style="width:140px"><option value="female">Girl Voice 👧</option><option value="male">Boy Voice 👦</option></select>
+      <select id="voiceAccent"><option value="en-US">English - US 🇺🇸</option><option value="en-GB">English - Clear Accent 🇬🇧</option><option value="en-PK">English - Pakistan 🇵🇰</option><option value="ur-PK">Urdu 🇵🇰</option></select>
+    </div>
+    <div style="display:flex;gap:8px;margin-top:10px">
+      <input type="text" id="userInput" placeholder="Type here...">
+      <button id="sendBtn" onclick="sendMsg()">Send ➤</button>
+      <button onclick="startVoice()">🎤 Speak</button>
+    </div>
+    <p id="listening" style="font-size:13px;color:#AED6F1;margin-top:6px"></p>
+  </div>
+</div>
+<div id="pageAdmin" class="hidden">
+  <div id="adminLock" class="card lock-box">
+    <h2>🔐 Admin Lock</h2>
+    <p style="margin-bottom:12px;opacity:.8">Sirf Admin hi andar ja sakta hai!</p>
+    <input type="password" id="adminPassInput" placeholder="Admin Password likho...">
+    <button onclick="checkAdminPass()" style="width:100%">Unlock Admin 🔓</button>
+    <p id="passError" style="color:#ff6b6b;margin-top:10px"></p>
+  </div>
+  <div id="adminContent" class="hidden">
+    <div class="card">
+      <h2>🔐 Admin Panel - Train PyBot</h2>
+      <label>Question:</label><input type="text" id="newQ" placeholder="Example: What is Biology?">
+      <label>Answer:</label><textarea id="newA" rows="3" placeholder="Write answer in 2-3 lines..."></textarea>
+      <button onclick="addQA()" style="width:100%">+ Add / Train PyBot</button>
+      <p id="adminMsg" style="margin-top:10px;color:#4ade80"></p>
+      <button onclick="lockAdminAgain()" style="width:100%;margin-top:10px;background:#ef4444 !important;color:#fff;box-shadow:none">🔒 Admin Ko Dobara Lock Karo</button>
+    </div>
+    <div class="card">
+      <h2>📚 Total Trained Questions: <span id="count">0</span></h2>
+      <div id="qaList"></div>
+    </div>
+  </div>
+</div>
+</div>
+<footer>
+Pybot is created by a computer science student with <span>❤️</span><br>
+<small style="opacity:.7">Science Festival - Concordia College</small>
+</footer>
+<script>
+let defaultQA=[
+{q:"what is your intro",a:"Hello 👋 My name is pybot. I am always here to help you. Ask me anything...."},
+{q:"how pybot is created",a:"I was created using the python language."},
+{q:"why are pybot created",a:"I was created for this science festival and also for help you."},
+{q:"what do you know about concordia college",a:"Concordia college is a good college. This college enhances student's creativity and also build confidence in students."},
+{q:"concordia college",a:"Concordia college is a good college. This college enhances student's creativity and also build confidence in students."},
+{q:"can you tell me about science festival",a:"Science festival is one of the best events in students life especially because due to these festivals students learn a lot. They learn how to coordinate with each other."},
+{q:"science festival",a:"Science festival is one of the best events in students life especially because due to these festivals students learn a lot. They learn how to coordinate with each other."},
+{q:"who is sir musa",a:"Sir Musa is a best teacher in Concordia college. He teaches English and he teaches in a way that everything also the grammar feels easy."},
+{q:"who is maam sara",a:"Maam Sara is a good teacher in Concordia college. She also teaches English. Her teaching style is very good."},
+{q:"define ai",a:"Ai stand for artificial intelligence. It is the subfield of emerging technology. It provides ability to a computer to act or think like human. Example: chat bot etc"},
+{q:"what is ai",a:"Ai stand for artificial intelligence. It is the subfield of emerging technology. It provides ability to a computer to act or think like human. Example: chat bot etc"},
+{q:"define ml",a:"ML stands for machine learning. It is a subfield of Ai which is train on past data and make predictions. Example: Recommended videos by social media apps like YouTube etc.."},
+{q:"what is computer",a:"Computer is an electronic machine. It takes input, processes it and gives output. It works very fast and accurately. Example: Laptop, Mobile."},
+{q:"what is python",a:"Python is a very easy and popular programming language. It is used to make websites, AI and games. Its code is simple and readable like English."},
+{q:"what is programming",a:"Programming means giving instructions to a computer. We write code so computer can do a task. Example: Making PyBot is also programming."},
+{q:"what is internet",a:"Internet is a global network of computers. It connects people all over the world. We use it for study, videos and chatting."},
+{q:"what is science",a:"Science is the study of nature through observation and experiments. It helps us understand how things work. It has branches like Physics, Chemistry and Biology."},
+{q:"what is physics",a:"Physics is the study of matter, energy and motion. It explains why things fall, move and shine. Example: Gravity and Light."},
+{q:"what is chemistry",a:"Chemistry is the study of matter and its properties. It tells us how substances mix and react. Example: Water is H2O."},
+{q:"what is biology",a:"Biology is the study of living things like humans, animals and plants. It tells us how life works and grows. Example: Human body and Plants."},
+{q:"what is photosynthesis",a:"Photosynthesis is the process in plants. Plants use sunlight, water and carbon dioxide to make food. It also gives us oxygen to breathe."},
+{q:"what is gravity",a:"Gravity is a force that pulls things towards Earth. Because of gravity, everything falls down. Newton discovered this force."},
+{q:"hello",a:"Hello 👋 My name is pybot. I am always here to help you. Ask me anything...."},
+{q:"hi",a:"Hi! How are you? Ask me anything, I am here to help you."},
+{q:"how are you",a:"I am fine, thank you! I am always happy to help you. How are you?"},
+{q:"thank you",a:"You are welcome! I am always here for you. Ask me anything else."},
+{q:"bye",a:"Bye bye! Take care! Come again, I will be waiting for you."},
+];
+let myQA=JSON.parse(localStorage.getItem("pybotQA_v2"))||defaultQA;
+function saveQA(){localStorage.setItem("pybotQA_v2",JSON.stringify(myQA));renderList();}
+const ADMIN_PASSWORD = "dua2615";
+let isAdminUnlocked = false;
+function checkAdminPass(){let p=document.getElementById('adminPassInput').value;if(p===ADMIN_PASSWORD){isAdminUnlocked=true;document.getElementById('adminLock').classList.add('hidden');document.getElementById('adminContent').classList.remove('hidden');renderList();}else{document.getElementById('passError').innerText="Ghalat Password! Dobara try karo!";}}
+function lockAdminAgain(){isAdminUnlocked=false;document.getElementById('adminPassInput').value="";document.getElementById('adminContent').classList.add('hidden');document.getElementById('adminLock').classList.remove('hidden');showPage('user');}
+function showPage(p){document.getElementById('pageUser').classList.toggle('hidden',p!=='user');document.getElementById('pageAdmin').classList.toggle('hidden',p!=='admin');document.getElementById('btnUser').classList.toggle('active',p==='user');document.getElementById('btnAdmin').classList.toggle('active',p==='admin');if(p==='admin'&&isAdminUnlocked)renderList();}
+function addQA(){let q=document.getElementById('newQ').value.trim();let a=document.getElementById('newA').value.trim();if(!q||!a){alert("Please write both Question and Answer!");return;}myQA.push({q:q,a:a});saveQA();document.getElementById('newQ').value="";document.getElementById('newA').value="";document.getElementById('adminMsg').innerText="Done! PyBot learned: "+q;setTimeout(()=>document.getElementById('adminMsg').innerText="",3000);}
+function deleteQA(i){if(confirm("Delete this question?")){myQA.splice(i,1);saveQA();}}
+function renderList(){let box=document.getElementById('qaList');box.innerHTML="";document.getElementById('count').innerText=myQA.length;myQA.forEach((item,i)=>{let d=document.createElement('div');d.className='q-item';d.innerHTML=`<b>Q:</b> ${item.q}<br><b>A:</b> ${item.a}<br><br><button class="del" onclick="deleteQA(${i})">Delete 🗑️</button>`;box.appendChild(d);});}
+const chat=document.getElementById('chat');const input=document.getElementById('userInput');
+let voices=[];function loadVoices(){voices=speechSynthesis.getVoices();}if('speechSynthesis' in window){speechSynthesis.onvoiceschanged=loadVoices;loadVoices();setTimeout(loadVoices,500);}
+function getFemaleVoice(){return voices.find(v=>v.name.includes('Zira'))||voices.find(v=>v.name.includes('Samantha'))||voices.find(v=>v.name.includes('Google US English'))||voices.find(v=>v.name.toLowerCase().includes('female'));}
+function getMaleVoice(){return voices.find(v=>v.name.includes('David'))||voices.find(v=>v.name.includes('Mark'))||voices.find(v=>v.name.includes('Daniel'))||voices.find(v=>v.name.toLowerCase().includes('male'));}
+function speak(text){try{if(!('speechSynthesis' in window))return;speechSynthesis.cancel();let cleanText=text.replace(/[^a-zA-Z0-9 .,?!']/g," ");const u=new SpeechSynthesisUtterance(cleanText);const gender=document.getElementById('voiceGender').value;u.lang=document.getElementById('voiceAccent').value||"en-US";u.rate=1.0;u.volume=1;if(gender==='female'){u.pitch=1.3;let f=getFemaleVoice();if(f)u.voice=f;}else{u.pitch=0.6;let m=getMaleVoice();if(m)u.voice=m;}setTimeout(()=>{speechSynthesis.speak(u);},100);}catch(e){}}
+function addMsg(t,who){let d=document.createElement('div');d.className='msg '+who;d.innerText=t;chat.appendChild(d);chat.scrollTop=chat.scrollHeight;}
+function quickAsk(q){input.value=q;sendMsg();}
+function findAnswer(userText){let clean=userText.toLowerCase().trim();if(["ok","okay","okey","yes","hn","hnn","han","hmm","acha","good","nice","great","theek hai"].includes(clean)){let replies=["Hmmmm good 😊","Hmmmm nice! Tell me more...","Hmmmm okay! Anything else?","Hmmmm good! I am listening...","Ohh nice! And then?"];return replies[Math.floor(Math.random()*replies.length)];}let best=null,bestScore=0;for(let item of myQA){let key=item.q.toLowerCase();if(clean.includes(key)||key.includes(clean)){let s=key.length;if(s>bestScore){bestScore=s;best=item.a;}}}if(best)return best;return "Good question! I have not learned this one yet. Please ask my Admin to teach me this. You can ask me - What is your intro? Define AI, What is Concordia College, Who is Sir Musa?";}
+function sendMsg(){let text=input.value.trim();if(!text)return;addMsg(text,'user');input.value='';input.focus();let typing=document.createElement('div');typing.className='msg bot-typing';typing.innerText="PyBot is typing...";chat.appendChild(typing);chat.scrollTop=chat.scrollHeight;setTimeout(()=>{typing.remove();let reply=findAnswer(text);addMsg(reply,'bot');speak(reply);},500);}
+input.addEventListener('keypress',function(e){if(e.key==='Enter'){sendMsg();}});
+document.getElementById('adminPassInput').addEventListener('keypress',function(e){if(e.key==='Enter'){checkAdminPass();}});
+function startVoice(){try{const rec=new (window.SpeechRecognition||window.webkitSpeechRecognition)();rec.lang='en-GB';rec.interimResults=false;rec.continuous=false;document.getElementById('listening').innerText="🎤 Listening... Speak now!";rec.onresult=(e)=>{document.getElementById('listening').innerText="";input.value=e.results[0][0].transcript;sendMsg();};rec.onerror=()=>{document.getElementById('listening').innerText="Mic not working, please type.";};rec.onend=()=>{document.getElementById('listening').innerText="";};rec.start();}catch(e){addMsg("Please use Chrome browser for Mic!",'bot');}}
+renderList();
+</script>
+</body>
